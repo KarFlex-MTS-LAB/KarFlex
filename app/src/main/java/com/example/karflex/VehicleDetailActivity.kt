@@ -24,7 +24,7 @@ class VehicleDetailActivity : AppCompatActivity() {
             val detail = withContext(Dispatchers.IO) { db.VehicleDao().getVehicleById(id) } ?: return@launch
             binding.modelName.text = detail.modelName
             binding.description.text = detail.description
-            binding.specs.text = "${detail.brand} â€¢ ${detail.type} â€¢ ${detail.transmission}\nIDR ${detail.pricePerDay}/day"
+            binding.specs.text = "${detail.brand} • ${detail.type} • ${detail.transmission}`nIDR ${detail.pricePerDay}/day"
             binding.vehicleImage.loadRemoteImage(detail.image)
             if (detail.status == "Active") { binding.duration.visibility = android.view.View.GONE; binding.rent.visibility = android.view.View.GONE; binding.rentedNotice.visibility = android.view.View.VISIBLE }
             binding.rent.setOnClickListener {
@@ -40,3 +40,5 @@ class VehicleDetailActivity : AppCompatActivity() {
         }
     }
 }
+
+

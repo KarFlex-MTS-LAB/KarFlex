@@ -21,8 +21,10 @@ class VehicleAdapter(private val onClick: (VehicleCard) -> Unit) : RecyclerView.
             binding.modelName.text = item.modelName
             binding.brand.text = item.brand
             binding.price.text = NumberFormat.getCurrencyInstance(Locale("id", "ID")).format(item.pricePerDay) + "/day"
+            binding.status.text = if (item.status == "Active") "Currently rented" else "Available now"
+            binding.status.setTextColor(if (item.status == "Active") Color.rgb(190, 70, 70) else Color.rgb(70, 130, 90))
             binding.vehicleImage.loadRemoteImage(item.image)
-            binding.root.setCardBackgroundColor(if (item.status == "Active") Color.rgb(255, 220, 220) else Color.WHITE)
+            binding.root.setCardBackgroundColor(Color.WHITE)
             binding.root.setOnClickListener { onClick(item) }
         }
     }
