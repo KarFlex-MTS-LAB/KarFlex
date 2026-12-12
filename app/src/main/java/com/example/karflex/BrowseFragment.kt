@@ -17,17 +17,39 @@ import kotlinx.coroutines.withContext
 class BrowseFragment : Fragment() {
     private var _binding: FragmentBrowseBinding? = null
     private val binding get() = _binding!!
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+    private lateinit var adapter: VehicleAdapter
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+    ): View {
         _binding = FragmentBrowseBinding.inflate(inflater, container, false)
-        val adapter = VehicleAdapter { item -> startActivity(Intent(requireContext(), VehicleDetailActivity::class.java).putExtra("VEHICLE_ID", item.VehicleId)) }
+        adapter = VehicleAdapter { item ->
+            startActivity(
+                Intent(requireContext(), VehicleDetailActivity::class.java)
+                    .putExtra("VEHICLE_ID", item.VehicleId)
+            )
+        }
         binding.vehicleList.layoutManager = LinearLayoutManager(requireContext())
         binding.vehicleList.adapter = adapter
+        return binding.root
+    }
+
+    override fun onResume() {
+        super.onResume()
+        loadVehicles()
+    }
+
+    private fun loadVehicles() {
         lifecycleScope.launch {
             val repo = VehicleRepository(requireContext())
             withContext(Dispatchers.IO) { repo.initialVehicle() }
-            adapter.submitList(withContext(Dispatchers.IO) { repo.getVehicle() })
+            val vehicles = withContext(Dispatchers.IO) { repo.getVehicle() }
+            adapter.submitList(vehicles)
         }
-        return binding.root
     }
-    override fun onDestroyView() { _binding = null; super.onDestroyView() }
+
+    override fun onDestroyView() {
+        _binding = null
+        super.onDestroyView()
+    }
 }

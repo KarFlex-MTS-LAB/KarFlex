@@ -7,7 +7,7 @@ import androidx.room.Query
 import com.example.karflex.data.entities.User
 import kotlinx.coroutines.flow.Flow
 
-@Dao // <-- Kuncinya ada di sini! Wajib ditambahkan agar Room mengenali interface ini.
+@Dao
 interface UserDAO {
 
    @Query("SELECT * FROM users")
