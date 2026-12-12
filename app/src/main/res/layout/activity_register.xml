@@ -8,7 +8,6 @@
     android:id="@+id/main"
     android:gravity="center_horizontal">
 
-    <!-- Logo -->
     <ImageView
         android:layout_width="150dp"
         android:layout_height="30dp"

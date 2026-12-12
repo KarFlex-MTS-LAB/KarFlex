@@ -8,7 +8,6 @@
     android:gravity="center_horizontal"
     android:background="@android:color/white">
 
-    <!-- Judul Halaman Profil -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -25,15 +24,13 @@
         android:layout_marginBottom="24dp"
         android:textColor="@color/dark_gray" />
 
-    <!-- Wadah Utama Pembungkus Kedua Tombol (Memiliki Border & Rounded) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/shape_card_container"
-        android:clipToOutline="true"> <!-- Agar sudut tombol di dalam mengikuti kelengkungan kartu -->
+        android:clipToOutline="true">
 
-        <!-- 1. Tombol Navigasi: Rental History -->
         <LinearLayout
             android:id="@+id/btnRentalHistory"
             android:layout_width="match_parent"
@@ -45,7 +42,6 @@
             android:clickable="true"
             android:focusable="true">
 
-            <!-- Ikon di Kiri -->
             <ImageView
                 android:layout_width="28dp"
                 android:layout_height="28dp"
@@ -53,7 +49,6 @@
                 android:contentDescription="Rental History Icon"
                 app:tint="@color/primary" />
 
-            <!-- Teks di Tengah -->
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -120,7 +115,18 @@
                 app:tint="@color/dark_gray" />
         </LinearLayout>
 
-    <Button android:id="@+id/btnLogout" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Log out" android:layout_marginTop="24dp" />
     </LinearLayout>
 
+    <Button
+        android:id="@+id/btnLogout"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Log out"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        android:textFontWeight="600"
+        android:backgroundTint="@color/black"
+        android:layout_marginTop="48dp"
+        android:layout_marginBottom="12dp"
+        app:cornerRadius="100dp" />
 </LinearLayout>

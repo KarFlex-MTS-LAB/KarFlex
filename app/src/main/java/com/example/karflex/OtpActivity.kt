@@ -1,11 +1,13 @@
 package com.example.karflex
 
+import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.Telephony
+import android.telephony.SmsManager
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.KeyEvent
@@ -28,7 +30,6 @@ class OtpActivity : AppCompatActivity() {
     private val etDigit2 by lazy { findViewById<EditText>(R.id.etDigit2) }
     private val etDigit3 by lazy { findViewById<EditText>(R.id.etDigit3) }
     private val etDigit4 by lazy { findViewById<EditText>(R.id.etDigit4) }
-
     private val smsReceiver = SmsReceiver()
     private var isReceiverRegistered = false
 
@@ -170,7 +171,7 @@ class OtpActivity : AppCompatActivity() {
             )
         } else {
             @Suppress("DEPRECATION")
-            val smsManager = android.telephony.SmsManager.getDefault()
+            val smsManager = SmsManager.getDefault()
             smsManager.sendTextMessage(phone, null, message, null, null)
             Toast.makeText(this@OtpActivity, "SMS Sent", Toast.LENGTH_SHORT).show()
         }
@@ -187,11 +188,12 @@ class OtpActivity : AppCompatActivity() {
         if (!isReceiverRegistered) {
             val filter = IntentFilter(Telephony.Sms.Intents.SMS_RECEIVED_ACTION)
             filter.priority = 999
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                registerReceiver(smsReceiver, filter, RECEIVER_EXPORTED)
-            } else {
-                registerReceiver(smsReceiver, filter)
-            }
+            ContextCompat.registerReceiver(
+                this,
+                smsReceiver,
+                filter,
+                ContextCompat.RECEIVER_EXPORTED
+            )
             isReceiverRegistered = true
         }
     }

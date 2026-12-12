@@ -6,14 +6,12 @@ plugins {
 android {
     namespace = "com.example.karflex"
     val ciCompileSdk = providers.gradleProperty("ciCompileSdk").orNull?.toInt() ?: 37
-    compileSdk {
-        version = release(ciCompileSdk)
-    }
+    compileSdk = ciCompileSdk
 
     defaultConfig {
         applicationId = "com.example.karflex"
         minSdk = 26
-        targetSdk = 37
+        targetSdk = ciCompileSdk
         versionCode = 3
         versionName = "1.0.2"
 
@@ -49,8 +47,6 @@ dependencies {
     implementation("androidx.room:room-runtime:$roomVersion")
     implementation("androidx.room:room-ktx:$roomVersion")
     ksp("androidx.room:room-compiler:$roomVersion")
-    implementation(libs.retrofit)
-    implementation(libs.retrofit.converter.gson)
     implementation("com.google.android.gms:play-services-auth-api-phone:18.0.1")
     implementation("androidx.recyclerview:recyclerview:1.3.2")
     implementation("com.google.android.gms:play-services-maps:19.0.0")
