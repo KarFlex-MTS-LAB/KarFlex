@@ -26,6 +26,10 @@ class RentalHistoryActivity : AppCompatActivity() {
 
         rentalRepo = RentalRepository(this)
 
+        binding.btnReturn.setOnClickListener {
+            finish()
+        }
+
         binding.historyList.layoutManager = LinearLayoutManager(this)
         binding.historyList.adapter = adapter
 
