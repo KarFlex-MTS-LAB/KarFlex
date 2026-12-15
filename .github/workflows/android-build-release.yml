@@ -58,7 +58,7 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: KarFlex-${{ github.ref_name }}
+          name: KarFlex-${{ github.ref_name || github.head_ref }}
           path: ${{ env.APK_PATH }}
           if-no-files-found: error
           retention-days: 30
