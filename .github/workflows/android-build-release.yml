@@ -21,9 +21,9 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-        
+
       - name: Create local.properties
-        run: echo "MAPS_API_KEY=${{ secrets.MAPS_API_KEY }}" >> local.propertie
+        run: echo "MAPS_API_KEY=${{ secrets.MAPS_API_KEY }}" >> local.properties
 
       - name: Set up Java
         uses: actions/setup-java@v4
