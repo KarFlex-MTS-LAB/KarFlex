@@ -35,9 +35,9 @@ class RentalAdapter(
             binding.status.text = item.status
 
             if (item.status == "Active") {
-                binding.status.setTextColor(Color.parseColor("#2E7D32")) // Green
+                binding.status.setTextColor(Color.parseColor("#2E7D32"))
             } else {
-                binding.status.setTextColor(Color.parseColor("#757575")) // Gray
+                binding.status.setTextColor(Color.parseColor("#757575"))
             }
 
             binding.vehicleImage.loadRemoteImage(item.image)

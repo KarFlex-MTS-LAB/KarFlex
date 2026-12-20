@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.example.karflex"
-    val ciCompileSdk = providers.gradleProperty("ciCompileSdk").orNull?.toInt() ?: 37
+    val ciCompileSdk = providers.gradleProperty("ciCompileSdk").orNull?.toInt() ?: 36
     compileSdk = ciCompileSdk
 
     defaultConfig {

@@ -1,5 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.KarFlex" parent="Theme.Material3.Light.NoActionBar">
         <item name="fontFamily">@font/dm_sans</item>
         <item name="android:fontFamily">@font/dm_sans</item>
@@ -9,7 +8,6 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
         <item name="android:forceDarkAllowed">false</item>
-
     </style>
 
     <style name="BottomNavActiveText" parent="TextAppearance.MaterialComponents.Caption">

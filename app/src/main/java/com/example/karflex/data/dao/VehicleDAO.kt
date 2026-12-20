@@ -15,7 +15,7 @@ interface VehicleDAO {
     suspend fun insertAVehicle(vehicle: Vehicle)
 
     @Query("""
-        SELECT v.VehicleId, v.modelName, v.brand, v.pricePerDay, v.image, MAX(r.status) as status
+        SELECT v.VehicleId, v.modelName, v.brand, v.transmission, v.pricePerDay, v.image, MAX(r.status) as status
         FROM vehicle v
         LEFT JOIN rentals r ON v.VehicleId = r.VehicleId AND r.status = 'Active'
         GROUP BY v.VehicleId

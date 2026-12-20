@@ -17,7 +17,7 @@ class RentalHistoryActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRentalHistoryBinding
     private lateinit var rentalRepo: RentalRepository
     private var allItems = emptyList<RentalListItem>()
-    private val adapter = RentalAdapter(null, null) // Null callbacks -> no Update & Cancel buttons
+    private val adapter = RentalAdapter(null, null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
