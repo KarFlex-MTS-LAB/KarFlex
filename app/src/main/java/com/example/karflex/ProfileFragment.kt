@@ -18,7 +18,7 @@ class ProfileFragment : Fragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentProfileBinding.inflate(inflater, container, false)
         val username = requireContext().getSharedPreferences("session", 0).getString("username", "User")
-        binding.profileTitle.text = username
+        binding.profileUsername.text = username
         lifecycleScope.launch {
             val user = withContext(Dispatchers.IO) { AppDatabase.getDatabase(requireContext()).UserDao().getUserByUsername(username ?: "") }
             binding.profilePhone.text = user?.phoneNumber ?: ""

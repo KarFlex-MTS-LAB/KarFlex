@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/light_gray"
+    android:background="@color/white"
     android:paddingStart="12dp"
     android:paddingTop="8dp"
     android:paddingEnd="12dp"
@@ -16,7 +16,7 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
     android:paddingTop="8dp"
-    android:text="Browse Vehicles"
+    android:text="Browse"
     android:textColor="@color/black"
     android:textSize="24sp"
     android:textStyle="bold" />

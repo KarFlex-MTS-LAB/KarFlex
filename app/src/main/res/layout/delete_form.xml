@@ -44,10 +44,10 @@
         android:layout_width="match_parent"
         android:layout_height="60dp"
         android:text="NO"
-        android:textColor="@android:color/white"
+        android:textColor="@color/cancel_text"
         android:textSize="16sp"
         android:textFontWeight="600"
-        android:backgroundTint="@color/primary"
+        android:backgroundTint="@color/cancel_bg"
         app:cornerRadius="100dp" />
 
 </LinearLayout>
