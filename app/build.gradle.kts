@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.karflex"
-        minSdk = 26
+        minSdk = 37
         targetSdk = ciCompileSdk
         versionCode = 5
         versionName = "1.0.4"

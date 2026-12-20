@@ -29,7 +29,6 @@
         android:scaleType="centerCrop"
         android:contentDescription="Profile Avatar" />
 
-    <!-- BARU: wadah username -->
     <TextView
         android:id="@+id/profileUsername"
         android:layout_width="wrap_content"
