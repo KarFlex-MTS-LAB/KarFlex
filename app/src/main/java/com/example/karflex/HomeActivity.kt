@@ -1,5 +1,6 @@
 package com.example.karflex
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -18,9 +19,23 @@ class HomeActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_home)
 
-        getSharedPreferences("session", MODE_PRIVATE).edit()
-            .putString("username", intent.getStringExtra("USERNAME") ?: getSharedPreferences("session", MODE_PRIVATE).getString("username", null))
-            .apply()
+        val session = getSharedPreferences("session", MODE_PRIVATE)
+        val intentUsername = intent.getStringExtra("USERNAME")
+        val savedUsername = intentUsername ?: session.getString("username", null)
+        if (savedUsername.isNullOrBlank()) {
+            startActivity(
+                Intent(this, WelcomeActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            )
+            finish()
+            return
+        }
+        if (!intentUsername.isNullOrBlank()) {
+            session.edit()
+                .putBoolean("is_logged_in", true)
+                .putString("username", intentUsername)
+                .apply()
+        }
 
         val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigationView)
         if (savedInstanceState == null) {

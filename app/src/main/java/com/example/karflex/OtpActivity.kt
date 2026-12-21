@@ -82,12 +82,18 @@ class OtpActivity : AppCompatActivity() {
             }
 
             if (inputUser == kodeOtpAsli) {
+                getSharedPreferences("session", MODE_PRIVATE).edit()
+                    .putBoolean("is_logged_in", true)
+                    .putString("username", username)
+                    .apply()
+
                 Toast.makeText(this, "Successfully Verified", Toast.LENGTH_SHORT).show()
 
                 val intent = Intent(this, HomeActivity::class.java)
                 intent.putExtra("USERNAME", username)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 startActivity(intent)
+                finish()
             } else {
                 Toast.makeText(this, "Wrong OTP code, please try again!", Toast.LENGTH_SHORT).show()
             }

@@ -13,6 +13,18 @@ class WelcomeActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        val session = getSharedPreferences("session", MODE_PRIVATE)
+        val savedUsername = session.getString("username", null)
+        if (session.getBoolean("is_logged_in", false) && !savedUsername.isNullOrBlank()) {
+            val intent = Intent(this, HomeActivity::class.java).apply {
+                putExtra("USERNAME", savedUsername)
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
+            startActivity(intent)
+            finish()
+            return
+        }
+
         enableEdgeToEdge()
         setContentView(R.layout.activity_welcome)
 
