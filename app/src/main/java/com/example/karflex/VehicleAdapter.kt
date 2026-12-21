@@ -31,7 +31,8 @@ class VehicleAdapter(private val onClick: (VehicleCard) -> Unit) : RecyclerView.
             binding.modelName.text = item.modelName
             binding.brand.text = item.brand
             binding.transmission.text = item.transmission
-            binding.price.text = NumberFormat.getCurrencyInstance(Locale("id", "ID")).format(item.pricePerDay) + "/day"
+            binding.price.text = NumberFormat.getCurrencyInstance(Locale("id", "ID"))
+                .format(item.pricePerDay) + "/day"
 
             val isRented = item.status?.equals("Active", ignoreCase = true) == true
 

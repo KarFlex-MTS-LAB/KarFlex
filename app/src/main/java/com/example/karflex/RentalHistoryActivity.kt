@@ -39,7 +39,8 @@ class RentalHistoryActivity : AppCompatActivity() {
         })
 
         lifecycleScope.launch {
-            val username = getSharedPreferences("session", 0).getString("username", "") ?: ""
+            val username = getSharedPreferences("session", 0)
+                .getString("username", "") ?: ""
             val user = withContext(Dispatchers.IO) { rentalRepo.getUserByUsername(username) } ?: return@launch
             allItems = withContext(Dispatchers.IO) { rentalRepo.getRentalsForUser(user.UserId) }
             adapter.submitList(allItems)

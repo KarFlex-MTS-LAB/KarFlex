@@ -29,7 +29,10 @@ class VehicleDetailActivity : AppCompatActivity() {
         val id = intent.getIntExtra("VEHICLE_ID", 0)
 
         lifecycleScope.launch {
-            val detail = withContext(Dispatchers.IO) { vehicleRepo.getVehicleDetail(id) } ?: return@launch
+            val detail = withContext(Dispatchers.IO) {
+                vehicleRepo.getVehicleDetail(id)
+            } ?: return@launch
+
             binding.modelName.text = detail.modelName
             binding.description.text = detail.description
             binding.specs.text = "${detail.brand} • ${detail.type} • ${detail.transmission}\nIDR ${detail.pricePerDay}/day"

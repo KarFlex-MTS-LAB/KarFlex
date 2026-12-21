@@ -17,16 +17,39 @@ class ProfileFragment : Fragment() {
     private val binding get() = _binding!!
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentProfileBinding.inflate(inflater, container, false)
-        val username = requireContext().getSharedPreferences("session", 0).getString("username", "User")
+        val username = requireContext()
+            .getSharedPreferences("session", 0)
+            .getString("username", "User")
+
         binding.profileUsername.text = username
         lifecycleScope.launch {
-            val user = withContext(Dispatchers.IO) { AppDatabase.getDatabase(requireContext()).UserDao().getUserByUsername(username ?: "") }
+            val user = withContext(Dispatchers.IO)
+            {
+                AppDatabase.getDatabase(requireContext())
+                .UserDao().getUserByUsername(username ?: "")
+            }
             binding.profilePhone.text = user?.phoneNumber ?: ""
         }
-        binding.btnStoreLocation.setOnClickListener { startActivity(Intent(requireContext(), LocationActivity::class.java)) }
-        binding.btnRentalHistory.setOnClickListener { startActivity(Intent(requireContext(), RentalHistoryActivity::class.java)) }
-        binding.btnLogout.setOnClickListener { requireContext().getSharedPreferences("session", 0).edit().clear().apply(); startActivity(Intent(requireContext(), WelcomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)) }
+        binding.btnStoreLocation.setOnClickListener {
+            startActivity(Intent(requireContext(), LocationActivity::class.java))
+        }
+        binding.btnRentalHistory.setOnClickListener {
+            startActivity(Intent(requireContext(), RentalHistoryActivity::class.java))
+        }
+        binding.btnLogout.setOnClickListener {
+            requireContext()
+                .getSharedPreferences("session", 0)
+                .edit()
+                .clear()
+                .apply();
+
+            startActivity(Intent(requireContext(), WelcomeActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
+        }
+
         return binding.root
     }
-    override fun onDestroyView() { _binding = null; super.onDestroyView() }
+    override fun onDestroyView() {
+        _binding = null; super.onDestroyView()
+    }
 }
